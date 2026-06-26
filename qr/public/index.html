@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Ürün Yönetim Sistemi - Admin Paneli</title>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Style Sheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="logo-container">
+                <div class="logo-icon">QR</div>
+                <div>
+                    <h1>QR Ürün Hub</h1>
+                    <p style="color: var(--text-secondary); font-size: 0.85rem;">Ürünleri ekleyin, yönetin ve anında QR kod oluşturun</p>
+                </div>
+            </div>
+            <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+                <div class="connection-badge" style="background: rgba(0, 245, 212, 0.1); border-color: rgba(0, 245, 212, 0.3); color: var(--secondary);">
+                    <span class="badge-dot" style="background-color: var(--secondary); box-shadow: 0 0 8px var(--secondary);"></span>
+                    <span>Aktif Ziyaretçi: <span class="badge-ip" id="active-users-count" style="color: var(--secondary);">0</span></span>
+                </div>
+                <div class="connection-badge">
+                    <span class="badge-dot"></span>
+                    <span>Ağ Bağlantısı: <span class="badge-ip" id="network-ip">Yükleniyor...</span></span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Dashboard Layout -->
+        <div class="dashboard-grid">
+            <!-- Left Side: Add / Edit Product Form -->
+            <section class="glass-panel" style="height: fit-content;">
+                <h2 id="form-title"><i class="fa-solid fa-circle-plus" style="margin-right: 8px; color: var(--primary);"></i>Yeni Ürün Ekle</h2>
+                <form id="product-form">
+                    <input type="hidden" id="product-id">
+                    
+                    <div class="form-group">
+                        <label for="product-name">Ürün Adı *</label>
+                        <input type="text" id="product-name" placeholder="Örn: Kablosuz Bluetooth Kulaklık" required>
+                    </div>
+
+                    <div class="form-group row">
+                        <div>
+                            <label for="product-price">Fiyat (₺) *</label>
+                            <input type="number" id="product-price" step="0.01" min="0" placeholder="1250.00" required>
+                        </div>
+                        <div>
+                            <label for="product-stock">Stok Miktarı *</label>
+                            <input type="number" id="product-stock" min="0" placeholder="50" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="product-category">Kategori *</label>
+                        <select id="product-category" required>
+                            <option value="" disabled selected>Kategori Seçin</option>
+                            <option value="Elektronik">Elektronik</option>
+                            <option value="Moda">Moda</option>
+                            <option value="Ev & Yaşam">Ev & Yaşam</option>
+                            <option value="Kozmetik">Kozmetik</option>
+                            <option value="Spor & Outdoor">Spor & Outdoor</option>
+                            <option value="Diğer">Diğer</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="product-image">Görsel URL (İsteğe Bağlı)</label>
+                        <input type="url" id="product-image" placeholder="https://resim-adresi.com/resim.jpg">
+                        <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 4px;">Boş bırakılırsa otomatik görsel üretilecektir.</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="product-description">Ürün Açıklaması *</label>
+                        <textarea id="product-description" placeholder="Ürünün detaylı teknik ve genel özelliklerini buraya yazın..." required></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" id="btn-submit" class="btn btn-primary">
+                            <i class="fa-solid fa-check"></i> Ekle
+                        </button>
+                        <button type="button" id="btn-cancel" class="btn btn-secondary" style="display: none;">
+                            İptal
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Right Side: Product List -->
+            <section class="glass-panel">
+                <h2><i class="fa-solid fa-boxes-stacked" style="margin-right: 8px; color: var(--secondary);"></i>Kayıtlı Ürünler</h2>
+                <div id="products-grid" class="products-container">
+                    <!-- Products will load dynamically here -->
+                    <div class="loader" id="grid-loader"></div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- QR Code Modal -->
+    <div class="modal-overlay" id="qr-modal">
+        <div class="modal-content">
+            <h3 class="modal-title" id="modal-product-title">Ürün QR Kodu</h3>
+            <p class="modal-subtitle">Telefonunuzla bu kodu okutarak detaylı bilgiye erişin.</p>
+            
+            <div class="qr-canvas-container">
+                <canvas id="qr-canvas"></canvas>
+            </div>
+            
+            <div class="qr-url-box" id="qr-url">http://localhost:3000/product.html?id=123</div>
+            
+            <div class="modal-actions">
+                <button id="btn-download-qr" class="btn btn-primary">
+                    <i class="fa-solid fa-download"></i> QR İndir
+                </button>
+                <button id="btn-close-modal" class="btn btn-secondary">
+                    Kapat
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div class="toast" id="toast">Ürün başarıyla eklendi!</div>
+
+    <!-- QR Code Generation Library (CDN) -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+    <!-- Admin Script -->
+    <script src="admin.js"></script>
+</body>
+</html>

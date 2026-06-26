@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ürün Detayları</title>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Style Sheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="mobile-view">
+        <!-- Loader / Spinner State -->
+        <div id="product-loader">
+            <div class="loader"></div>
+            <p style="text-align: center; color: var(--text-secondary);">Ürün bilgileri yükleniyor...</p>
+        </div>
+
+        <!-- Error State (Initially hidden) -->
+        <div id="product-error" class="glass-panel mobile-product-card" style="display: none; text-align: center; padding: 40px 20px;">
+            <i class="fa-solid fa-circle-exclamation" style="font-size: 3.5rem; color: var(--danger); margin-bottom: 20px;"></i>
+            <h2 style="margin-bottom: 10px;">Ürün Bulunamadı</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 24px;">Tarattığınız QR kod geçersiz olabilir veya ürün sistemden silinmiş olabilir.</p>
+            <a href="/" class="btn btn-secondary btn-sm" style="width: 100%;">
+                <i class="fa-solid fa-house"></i> Ana Sayfaya Git
+            </a>
+        </div>
+
+        <!-- Product Content State (Initially hidden) -->
+        <div id="product-content" class="glass-panel mobile-product-card" style="display: none;">
+            <div class="mobile-img-container">
+                <span id="detail-category-tag" class="category-tag">Kategori</span>
+                <img id="detail-img" src="" alt="Ürün Görseli" onerror="this.style.display='none'; document.getElementById('detail-fallback-img').style.display='flex';">
+                <div id="detail-fallback-img" class="placeholder-img" style="display: none; height: 100%;">
+                    <i class="fa-solid fa-box-open placeholder-icon" style="font-size: 3rem;"></i>
+                    <span id="detail-fallback-category">Kategori</span>
+                </div>
+            </div>
+
+            <div class="mobile-badge-container">
+                <span class="product-price" id="detail-price">0.00 ₺</span>
+                <span class="product-stock" id="detail-stock-container">
+                    <span id="detail-stock-indicator" class="stock-indicator"></span>
+                    <span id="detail-stock-text">Stok Durumu</span>
+                </span>
+            </div>
+
+            <h1 class="mobile-title" id="detail-title">Ürün Başlığı</h1>
+            
+            <h4 class="mobile-section-title">Ürün Açıklaması</h4>
+            <p class="mobile-desc" id="detail-desc">
+                Ürün detaylı bilgisi yükleniyor...
+            </p>
+
+            <h4 class="mobile-section-title">Teknik Detaylar</h4>
+            <div class="mobile-details-list">
+                <div class="mobile-details-item">
+                    <span class="mobile-details-label">Ürün Kodu</span>
+                    <span class="mobile-details-val" id="detail-code">#00000000</span>
+                </div>
+                <div class="mobile-details-item">
+                    <span class="mobile-details-label">Kategori</span>
+                    <span class="mobile-details-val" id="detail-category-name">Cihaz</span>
+                </div>
+                <div class="mobile-details-item">
+                    <span class="mobile-details-label">Stok Durumu</span>
+                    <span class="mobile-details-val" id="detail-stock-label">Mevcut</span>
+                </div>
+            </div>
+
+            <div style="margin-top: 30px; display: flex; gap: 10px;">
+                <a href="/" class="btn btn-secondary btn-sm" style="flex: 1;">
+                    <i class="fa-solid fa-arrow-left"></i> Geri Dön
+                </a>
+            </div>
+
+            <div class="mobile-footer">
+                <i class="fa-solid fa-qrcode" style="margin-right: 4px;"></i> QR Ürün Doğrulama Sistemi
+            </div>
+        </div>
+    </div>
+
+    <!-- Details Script -->
+    <script src="product.js"></script>
+</body>
+</html>
